@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ondre Chester</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --ink:    #0E0E0E;
+      --cream:  #F7F5F0;
+      --gold:   #C8A84B;
+      --mid:    #6B6B6B;
+      --rule:   #DEDBD4;
+      --white:  #FFFFFF;
+      --serif:  'DM Serif Display', serif;
+      --sans:   'Inter', sans-serif;
+      --mono:   'JetBrains Mono', monospace;
+    }
+    body {
+      background: var(--cream);
+      font-family: var(--sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 48px 20px 64px;
+      color: var(--ink);
+    }
+    .card { width: 100%; max-width: 420px; }
+    .header { display: flex; flex-direction: column; align-items: center; margin-bottom: 32px; text-align: center; }
+    .avatar-wrap { position: relative; margin-bottom: 14px; }
+    .avatar {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: var(--ink); color: var(--gold);
+      font-family: var(--serif); font-size: 26px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .status-dot {
+      position: absolute; bottom: 3px; right: 3px;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: #22C55E; border: 2px solid var(--cream);
+    }
+    .name { font-family: var(--serif); font-size: 24px; margin-bottom: 4px; }
+    .handle { font-family: var(--mono); font-size: 12px; color: var(--mid); letter-spacing: 0.06em; margin-bottom: 10px; }
+    .bio { font-size: 14px; color: var(--mid); line-height: 1.55; max-width: 300px; }
+    .bio strong { color: var(--ink); font-weight: 600; }
+    .divider { height: 1px; background: var(--rule); margin: 20px 0; }
+    .section-label { font-family: var(--mono); font-size: 10px; color: var(--mid); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 10px; }
+    .links-group { margin-bottom: 16px; }
+    .link-item {
+      display: flex; align-items: center; gap: 14px;
+      padding: 14px 16px; background: var(--white);
+      border: 1px solid var(--rule); text-decoration: none;
+      color: var(--ink); margin-bottom: 8px; transition: all 0.18s;
+    }
+    .link-item:hover { border-color: var(--ink); background: var(--cream); transform: translateY(-1px); }
+    .link-item.featured { background: var(--ink); border-color: var(--ink); color: var(--white); }
+    .link-item.featured:hover { background: #1a1a1a; transform: translateY(-1px); }
+    .link-item.free-tool { border-color: var(--gold); background: rgba(200,168,75,0.04); }
+    .link-icon { font-size: 18px; flex-shrink: 0; width: 24px; text-align: center; }
+    .link-text { flex: 1; }
+    .link-title { font-size: 14px; font-weight: 600; line-height: 1.3; }
+    .link-sub { font-size: 12px; color: var(--mid); margin-top: 2px; }
+    .link-item.featured .link-sub { color: #aaa; }
+    .link-arrow { font-size: 16px; color: var(--mid); flex-shrink: 0; }
+    .link-item.featured .link-arrow { color: var(--gold); }
+    .badge {
+      font-family: var(--mono); font-size: 9px; color: var(--gold);
+      background: rgba(200,168,75,0.15); border: 1px solid rgba(200,168,75,0.3);
+      letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 10px;
+    }
+    .social-row { display: flex; gap: 8px; margin-bottom: 32px; flex-wrap: wrap; }
+    .social-btn {
+      flex: 1; min-width: 80px; display: flex; align-items: center;
+      justify-content: center; gap: 6px; padding: 11px 8px;
+      border: 1px solid var(--rule); background: var(--white);
+      text-decoration: none; color: var(--mid); font-size: 11px;
+      font-weight: 500; font-family: var(--mono); letter-spacing: 0.04em; transition: all 0.18s;
+    }
+    .social-btn:hover { border-color: var(--ink); color: var(--ink); background: var(--cream); }
+    .social-icon { font-size: 14px; }
+    .page-footer { text-align: center; padding-top: 8px; }
+    .footer-mono { font-family: var(--mono); font-size: 10px; color: var(--rule); letter-spacing: 0.1em; text-transform: uppercase; }
+    .footer-mono span { color: var(--gold); }
+    .card { animation: fadeUp 0.5s ease both; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 480px) { body { padding: 32px 16px; align-items: flex-start; } .card { max-width: 100%; } }
+  </style>
+</head>
+<body>
+<div class="card">
+  <div class="header">
+    <div class="avatar-wrap">
+      <div class="avatar">OC</div>
+      <div class="status-dot"></div>
+    </div>
+    <div class="name">Ondre Chester</div>
+    <div class="handle">@leastlikelyengineers · @questonaquest</div>
+    <p class="bio">EE student. <strong>3 Fortune 500 internships</strong> before junior year. Building in public.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- VAULT LINKS -->
+  <div class="links-group">
+    <div class="section-label">The Engineering Resume Vault</div>
+    <a href="https://questchester.gumroad.com/l/illff" target="_blank" class="link-item featured">
+      <div class="link-icon">🔒</div>
+      <div class="link-text">
+        <div class="link-title">The Vault — Full System</div>
+        <div class="link-sub">Resume + Cover Letter + Cold Email + Discord</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+        <span class="badge">$27</span>
+        <span class="link-arrow" style="color:var(--gold);">→</span>
+      </div>
+    </a>
+    <a href="https://questchester.gumroad.com/l/ewynef" target="_blank" class="link-item">
+      <div class="link-icon">📋</div>
+      <div class="link-text">
+        <div class="link-title">The Blueprint</div>
+        <div class="link-sub">ATS Template + Keyword Bank + Checklist</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+        <span style="font-family:var(--mono);font-size:11px;color:var(--mid);">$17</span>
+        <span class="link-arrow">→</span>
+      </div>
+    </a>
+  </div>
+
+  <!-- FREE TOOL -->
+  <div class="links-group">
+    <div class="section-label">Free Tool</div>
+    <a href="/ats-tool" target="_blank" class="link-item free-tool">
+      <div class="link-icon">⚡</div>
+      <div class="link-text">
+        <div class="link-title">Free ATS Resume Scanner</div>
+        <div class="link-sub">AI-powered — paste your resume + job description, get an instant score</div>
+      </div>
+      <span class="badge" style="align-self:center;">FREE</span>
+    </a>
+  </div>
+
+  <!-- MORE -->
+  <div class="links-group">
+    <div class="section-label">More</div>
+    <a href="https://tiktok.com/@leastlikelyengineers" target="_blank" class="link-item">
+      <div class="link-icon">♪</div>
+      <div class="link-text">
+        <div class="link-title">TikTok — @leastlikelyengineers</div>
+        <div class="link-sub">Engineering career content</div>
+      </div>
+      <span class="link-arrow">→</span>
+    </a>
+    <a href="https://linkedin.com/in/ondre-chester05" target="_blank" class="link-item">
+      <div class="link-icon">💼</div>
+      <div class="link-text">
+        <div class="link-title">LinkedIn</div>
+        <div class="link-sub">Connect with me</div>
+      </div>
+      <span class="link-arrow">→</span>
+    </a>
+  </div>
+
+  <!-- SOCIAL ROW -->
+  <div class="social-row">
+    <a href="https://instagram.com/questonaquest" target="_blank" class="social-btn">
+      <span class="social-icon">◎</span> Instagram
+    </a>
+    <a href="https://github.com/questluvv" target="_blank" class="social-btn">
+      <span class="social-icon">⌥</span> GitHub
+    </a>
+  </div>
+
+  <div class="page-footer">
+    <div class="footer-mono">ondre chester<span> ✦</span></div>
+  </div>
+</div>
+</body>
+</html>
