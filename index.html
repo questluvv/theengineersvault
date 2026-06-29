@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Engineering Resume Vault — Built by Someone Who's Actually Been There</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:     #0E0E0E;
+      --cream:   #F7F5F0;
+      --gold:    #C8A84B;
+      --gold-lt: rgba(200,168,75,0.12);
+      --mid:     #6B6B6B;
+      --rule:    #DEDBD4;
+      --white:   #FFFFFF;
+      --green:   #16A34A;
+      --serif:   'DM Serif Display', serif;
+      --sans:    'Inter', sans-serif;
+      --mono:    'JetBrains Mono', monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink:   #F0EDE8;
+        --cream: #111110;
+        --mid:   #888;
+        --rule:  #2A2A28;
+        --white: #1A1A18;
+      }
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── UTILITY ── */
+    .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+    .mono { font-family: var(--mono); }
+    .gold { color: var(--gold); }
+
+    /* ── TICKER ── */
+    .ticker {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 10px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .ticker-inner {
+      display: inline-block;
+      animation: ticker 22s linear infinite;
+    }
+    .ticker-inner span {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      padding: 0 40px;
+      color: var(--gold);
+    }
+    .ticker-inner span::after { content: "·"; margin-left: 40px; color: #555; }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--cream);
+      border-bottom: 1px solid var(--rule);
+      padding: 14px 0;
+    }
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 18px;
+      color: var(--ink);
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ink);
+      color: var(--cream);
+      padding: 10px 20px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: background 0.15s;
+      text-decoration: none;
+    }
+    .nav-cta:hover { background: #1a1a1a; }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 80px 0 60px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--gold);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .hero-headline {
+      font-family: var(--serif);
+      font-size: clamp(38px, 6vw, 68px);
+      line-height: 1.1;
+      margin-bottom: 24px;
+      max-width: 700px;
+    }
+    .hero-headline em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .hero-sub {
+      font-size: 18px;
+      color: var(--mid);
+      line-height: 1.65;
+      max-width: 520px;
+      margin-bottom: 40px;
+    }
+    .hero-sub strong { color: var(--ink); font-weight: 600; }
+
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-bottom: 44px;
+      flex-wrap: wrap;
+    }
+    .stat-item { }
+    .stat-num {
+      font-family: var(--serif);
+      font-size: 36px;
+      color: var(--ink);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--mid);
+      font-family: var(--mono);
+      letter-spacing: 0.06em;
+      margin-top: 4px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--ink);
+      color: var(--cream);
+      padding: 16px 28px;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-decoration: none;
+    }
+    .btn-primary:hover { background: #222; transform: translateY(-1px); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      color: var(--ink);
+      padding: 16px 28px;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid var(--rule);
+      cursor: pointer;
+      transition: all 0.15s;
+      text-decoration: none;
+    }
+    .btn-secondary:hover { border-color: var(--ink); }
+
+    .price-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    /* ── PROOF BAR ── */
+    .proof-bar {
+      padding: 32px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .proof-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--mid);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .proof-companies {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .proof-company {
+      font-family: var(--serif);
+      font-size: 18px;
+      color: var(--mid);
+      opacity: 0.7;
+      letter-spacing: 0.02em;
+    }
+    .proof-divider {
+      width: 1px;
+      height: 20px;
+      background: var(--rule);
+    }
+
+    /* ── SECTION ── */
+    section { padding: 80px 0; border-bottom: 1px solid var(--rule); }
+    .section-eyebrow {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--gold);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 16px;
+      color: var(--mid);
+      line-height: 1.65;
+      max-width: 560px;
+      margin-bottom: 48px;
+    }
+
+    /* ── PROBLEM SECTION ── */
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1px;
+      background: var(--rule);
+      border: 1px solid var(--rule);
+      margin-bottom: 48px;
+    }
+    .problem-card {
+      background: var(--cream);
+      padding: 28px 24px;
+    }
+    .problem-icon { font-size: 22px; margin-bottom: 12px; }
+    .problem-title {
+      font-weight: 600;
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+    .problem-body { font-size: 13px; color: var(--mid); line-height: 1.6; }
+
+    /* ── WHAT'S INSIDE ── */
+    .tiers {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    @media (max-width: 640px) { .tiers { grid-template-columns: 1fr; } }
+
+    .tier-card {
+      border: 1px solid var(--rule);
+      background: var(--cream);
+    }
+    .tier-card.featured {
+      border-color: var(--gold);
+      position: relative;
+    }
+    .tier-badge {
+      position: absolute;
+      top: -1px;
+      right: 24px;
+      background: var(--gold);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      font-weight: 600;
+    }
+    .tier-header {
+      padding: 28px 28px 20px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .tier-name {
+      font-family: var(--serif);
+      font-size: 24px;
+      margin-bottom: 4px;
+    }
+    .tier-price {
+      font-family: var(--mono);
+      font-size: 32px;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .tier-price-sub {
+      font-size: 12px;
+      color: var(--mid);
+      margin-left: 4px;
+    }
+    .tier-body { padding: 24px 28px; }
+    .tier-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+    .tier-check { color: var(--green); flex-shrink: 0; margin-top: 1px; font-size: 16px; }
+    .tier-locked { color: var(--mid); flex-shrink: 0; margin-top: 1px; }
+    .tier-item-text { line-height: 1.4; }
+    .tier-item-sub { font-size: 11px; color: var(--mid); margin-top: 2px; font-family: var(--mono); }
+    .tier-cta {
+      margin: 4px 28px 28px;
+    }
+    .tier-btn {
+      width: 100%;
+      padding: 14px;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tier-btn.primary { background: var(--ink); color: var(--cream); }
+    .tier-btn.primary:hover { background: #222; }
+    .tier-btn.outline { background: transparent; color: var(--ink); border: 1px solid var(--rule); }
+    .tier-btn.outline:hover { border-color: var(--ink); }
+
+    /* ── RESUME EXAMPLE ── */
+    .resume-preview {
+      border: 1px solid var(--rule);
+      background: var(--white);
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .resume-preview::after {
+      content: "VAULT EXCLUSIVE";
+      position: absolute;
+      top: 16px;
+      right: -28px;
+      background: var(--gold);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      padding: 4px 40px;
+      transform: rotate(45deg);
+    }
+    .resume-line {
+      height: 10px;
+      background: var(--rule);
+      border-radius: 2px;
+      margin-bottom: 8px;
+    }
+    .resume-line.short { width: 40%; }
+    .resume-line.medium { width: 65%; }
+    .resume-line.long { width: 90%; }
+    .resume-line.heading {
+      height: 16px;
+      background: var(--ink);
+      width: 30%;
+      margin-bottom: 12px;
+      margin-top: 20px;
+    }
+    .resume-highlight {
+      background: rgba(200,168,75,0.2);
+      border-left: 3px solid var(--gold);
+      padding: 10px 14px;
+      margin: 16px 0;
+    }
+    .resume-highlight p {
+      font-size: 13px;
+      color: var(--mid);
+      font-family: var(--mono);
+    }
+    .resume-blur {
+      filter: blur(4px);
+      user-select: none;
+      pointer-events: none;
+    }
+
+    /* ── BEFORE/AFTER ── */
+    .ba-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--rule);
+      border: 1px solid var(--rule);
+      margin-bottom: 32px;
+    }
+    @media (max-width: 580px) { .ba-grid { grid-template-columns: 1fr; } }
+    .ba-card { background: var(--cream); padding: 24px; }
+    .ba-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ba-label.before { color: #DC2626; }
+    .ba-label.after  { color: var(--green); }
+    .ba-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+    .ba-text { font-size: 14px; line-height: 1.65; }
+    .ba-text.weak { color: var(--mid); font-style: italic; }
+    .ba-text.strong { color: var(--ink); font-weight: 500; }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    @media (max-width: 600px) { .about-grid { grid-template-columns: 1fr; } }
+    .about-avatar {
+      width: 160px;
+      height: 160px;
+      background: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-size: 56px;
+      color: var(--gold);
+    }
+    .about-tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--gold);
+      background: var(--gold-lt);
+      border: 1px solid rgba(200,168,75,0.25);
+      padding: 4px 10px;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+      margin-right: 6px;
+    }
+    .about-name {
+      font-family: var(--serif);
+      font-size: 28px;
+      margin: 12px 0 6px;
+    }
+    .about-role {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--mid);
+      letter-spacing: 0.06em;
+      margin-bottom: 16px;
+    }
+    .about-body { font-size: 15px; color: var(--mid); line-height: 1.7; margin-bottom: 16px; }
+    .about-body strong { color: var(--ink); }
+
+    /* ── INTERNSHIP TIMELINE ── */
+    .timeline { margin: 32px 0; }
+    .tl-item {
+      display: flex;
+      gap: 20px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .tl-item:last-child { border-bottom: none; }
+    .tl-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+      margin-top: 6px;
+    }
+    .tl-company { font-weight: 600; font-size: 15px; }
+    .tl-role { font-size: 13px; color: var(--mid); font-family: var(--mono); margin-top: 2px; }
+
+    /* ── FAQ ── */
+    .faq-list { }
+    .faq-item {
+      border-bottom: 1px solid var(--rule);
+    }
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 20px 0;
+      font-family: var(--sans);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .faq-arrow {
+      font-size: 18px;
+      color: var(--gold);
+      transition: transform 0.2s;
+      flex-shrink: 0;
+    }
+    .faq-item.open .faq-arrow { transform: rotate(45deg); }
+    .faq-a {
+      display: none;
+      padding: 0 0 20px;
+      font-size: 15px;
+      color: var(--mid);
+      line-height: 1.7;
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* ── FINAL CTA ── */
+    .final-cta {
+      padding: 100px 0;
+      text-align: center;
+    }
+    .final-cta .section-eyebrow { text-align: center; }
+    .final-cta .section-title { margin: 0 auto 16px; }
+    .final-cta .section-sub { margin: 0 auto 40px; text-align: center; }
+    .final-btns {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .guarantee {
+      margin-top: 24px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--mid);
+      letter-spacing: 0.06em;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 32px 0;
+      border-top: 1px solid var(--rule);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-logo { font-family: var(--serif); font-size: 16px; }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-link {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--mid);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      transition: color 0.15s;
+    }
+    .footer-link:hover { color: var(--ink); }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .ticker-inner { animation: none; }
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding: 48px 0 40px; }
+      .hero-stats { gap: 24px; }
+      section { padding: 56px 0; }
+      .about-avatar { width: 120px; height: 120px; font-size: 40px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner">
+    <span>Lockheed Martin Space Systems</span>
+    <span>Toyota Motor Manufacturing</span>
+    <span>Webcor — $221M Hospital Project</span>
+    <span>UC Merced Semiconductor Research Lab</span>
+    <span>3 Fortune 500 Internships Before Junior Year</span>
+    <span>Lockheed Martin Space Systems</span>
+    <span>Toyota Motor Manufacturing</span>
+    <span>Webcor — $221M Hospital Project</span>
+    <span>UC Merced Semiconductor Research Lab</span>
+    <span>3 Fortune 500 Internships Before Junior Year</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="container nav-inner">
+    <div class="nav-logo">The Engineering Resume <span>Vault</span></div>
+    <a data-gumroad-action="buy" class="nav-cta">Get The Vault →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="container">
+    <p class="hero-eyebrow">The Engineering Resume Vault</p>
+    <h1 class="hero-headline">Your resume isn't<br>the problem.<br><em>Your strategy is.</em></h1>
+    <p class="hero-sub">Built by an EE student who secured <strong>3 Fortune 500 internships</strong> and a <strong>$221M construction project</strong> before junior year — using the exact system inside this vault.</p>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Fortune 500 internships</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">$221M</div>
+        <div class="stat-label">Project scope</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">7</div>
+        <div class="stat-label">Files in the vault</div>
+      </div>
+    </div>
+
+    <div class="hero-btns">
+      <a data-gumroad-action="buy" class="btn-primary">
+        Get The Vault <span class="price-badge">$27</span>
+      </a>
+      <a data-gumroad-action="buy" data-gumroad-option="The Blueprint" class="btn-secondary">
+        The Blueprint <span style="font-size:11px;color:var(--mid);margin-left:4px;">$17</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- PROOF BAR -->
+<div class="proof-bar">
+  <div class="container">
+    <p class="proof-label">Internship experience this system is built from</p>
+    <div class="proof-companies">
+      <span class="proof-company">Lockheed Martin</span>
+      <div class="proof-divider"></div>
+      <span class="proof-company">Toyota</span>
+      <div class="proof-divider"></div>
+      <span class="proof-company">Webcor</span>
+      <div class="proof-divider"></div>
+      <span class="proof-company">UC Merced Research Lab</span>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section>
+  <div class="container">
+    <p class="section-eyebrow">The real problem</p>
+    <h2 class="section-title reveal">You're not losing to better candidates. You're losing to better resumes.</h2>
+    <p class="section-sub reveal">ATS filters reject 75% of applications before a human ever sees them. Here's what's actually happening.</p>
+
+    <div class="problem-grid reveal">
+      <div class="problem-card">
+        <div class="problem-icon">🔍</div>
+        <div class="problem-title">ATS can't read your resume</div>
+        <div class="problem-body">Tables, graphics, and wrong formatting make ATS systems parse your resume as garbage — even if the content is strong.</div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">🔑</div>
+        <div class="problem-title">Wrong keywords</div>
+        <div class="problem-body">Every job description has specific words the ATS scans for. If they're not in your resume verbatim, you're filtered out automatically.</div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">📉</div>
+        <div class="problem-title">Weak bullets</div>
+        <div class="problem-body">"Assisted with projects" tells a recruiter nothing. Your bullets need action verbs, tools, and numbers — every single one.</div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">📭</div>
+        <div class="problem-title">No outreach strategy</div>
+        <div class="problem-body">Most engineering roles — especially research positions — are never posted publicly. You need to reach people before the job exists.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT'S INSIDE -->
+<section>
+  <div class="container">
+    <p class="section-eyebrow">What's inside</p>
+    <h2 class="section-title reveal">Two tiers. One system.</h2>
+    <p class="section-sub reveal">Start with The Blueprint. Upgrade to The Vault for the full picture.</p>
+
+    <div class="tiers reveal">
+      <!-- BLUEPRINT -->
+      <div class="tier-card">
+        <div class="tier-header">
+          <div class="tier-name">The Blueprint</div>
+          <div style="margin-top:8px;">
+            <span class="tier-price">$17</span>
+          </div>
+          <p style="font-size:13px;color:var(--mid);margin-top:8px;">The foundation — ATS templates and the writing system.</p>
+        </div>
+        <div class="tier-body">
+          <div class="tier-item">
+            <span class="tier-check">✓</span>
+            <div>
+              <div class="tier-item-text">ATS Resume Template</div>
+              <div class="tier-item-sub">Word format — fully editable</div>
+            </div>
+          </div>
+          <div class="tier-item">
+            <span class="tier-check">✓</span>
+            <div>
+              <div class="tier-item-text">Bullet Writing Formula Guide</div>
+              <div class="tier-item-sub">Before/after examples, the CAR method</div>
+            </div>
+          </div>
+          <div class="tier-item">
+            <span class="tier-check">✓</span>
+            <div>
+              <div class="tier-item-text">200+ ATS Keyword Bank</div>
+              <div class="tier-item-sub">EE + research roles, organized by category</div>
+            </div>
+          </div>
+          <div class="tier-item">
+            <span class="tier-check">✓</span>
+            <div>
+              <div class="tier-item-text">Pre-Submission Checklist</div>
+              <div class="tier-item-sub">30+ checks before every application</div>
+            </div>
+          </div>
+          <div class="tier-item">
+            <span class="tier-locked">—</span>
+            <div style="color:var(--mid);">
+              <div class="tier-item-text">Real redacted resume example</div>
+            </div>
+          </div>
+          <div class="tier-item">
+            <span class="tier-locked">—</span>
+            <div style="color:var(--mid);">
+              <div class="tier-item-text">Cover letter + LinkedIn guide</div>
+            </div>
+          </div>
+          <div class="tier-item">
+            <span class="tier-locked">—</span>
+            <div style="color:var(--mid);">
+              <div class="tier-item-text">Cold email templates</div>
+            </div>
+          </div>
+          <div class="tier-item">
+            <span class="tier-locked">—</span>
+            <div style="color:var(--mid);">
+              <div class="tier-item-text">Discord community access</div>
+            </div>
+          </div>
+        </div>
+        <div class="tier-cta">
+          <button data-gumroad-action="buy" data-gumroad-option="The Blueprint" class="tier-btn outline">Get The Blueprint — $17</button>
+        </div>
+      </div>
+
+      <!-- VAULT -->
+      <div class="tier-card featured">
+        <div class="tier-badge">Most Popular</div>
+        <div class="tier-header">
+          <div class="tier-name">The Vault</div>
+          <div style="margin-top:8px;">
+            <span class="tier-price">$27</span>
+          </div>
+          <p style="font-size:13px;color:var(--mid);margin-top:8px;">The complete system — templates, strategy, and community.</p>
+        </div>
+        <div class="tier-body">
+          <div class="tier-item">
+            <span class="tier-check">✓</span>
+            <div>
+              <div class="tier-item-text">Everything in The Blueprint</div>
+              <div class="tier-item-sub">All 4 foundation files included</div>
+            </div>
+          </div>
+          <div class="tier-item">
+            <span class="tier-check">✓</span>
+            <div>
+              <div class="tier-item-text">Real Redacted Resume Example</div>
+              <div class="tier-item-sub">Based on a resume that landed Lockheed + Toyota</div>
+            </div>
+          </div>
+          <div class="tier-item">
+            <span class="tier-check">✓</span>
+            <div>
+              <div class="tier-item-text">Cover Letter Template</div>
+              <div class="tier-item-sub">Plug-and-play for any role or research lab</div>
+            </div>
+          </div>
+          <div class="tier-item">
+            <span class="tier-check">✓</span>
+            <div>
+              <div class="tier-item-text">LinkedIn Optimization Guide</div>
+              <div class="tier-item-sub">Turn your profile into a recruiter magnet</div>
+            </div>
+          </div>
+          <div class="tier-item">
+            <span class="tier-check">✓</span>
+            <div>
+              <div class="tier-item-text">Cold Email Templates</div>
+              <div class="tier-item-sub">4 scripts for labs and recruiters</div>
+            </div>
+          </div>
+          <div class="tier-item">
+            <span class="tier-check">✓</span>
+            <div>
+              <div class="tier-item-text">Private Discord Community</div>
+              <div class="tier-item-sub">Resume feedback + engineering network</div>
+            </div>
+          </div>
+        </div>
+        <div class="tier-cta">
+          <button data-gumroad-action="buy" class="tier-btn primary">Get The Vault — $27</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER -->
+<section>
+  <div class="container">
+    <p class="section-eyebrow">The difference</p>
+    <h2 class="section-title reveal">What a real bullet transformation looks like</h2>
+    <p class="section-sub reveal">This is the exact formula used to land interviews at Fortune 500 companies.</p>
+
+    <div class="ba-grid reveal">
+      <div class="ba-card">
+        <div class="ba-label before"><span class="ba-dot"></span> Before</div>
+        <p class="ba-text weak">"Worked on scripts to help with data processing for engineering team."</p>
+      </div>
+      <div class="ba-card">
+        <div class="ba-label after"><span class="ba-dot"></span> After</div>
+        <p class="ba-text strong">"Automated electrical test data workflows using MATLAB scripts, reducing simulation and analysis time by 40%."</p>
+      </div>
+    </div>
+
+    <div class="ba-grid reveal">
+      <div class="ba-card">
+        <div class="ba-label before"><span class="ba-dot"></span> Before</div>
+        <p class="ba-text weak">"Helped redesign radiator parts and reduced defects in manufacturing."</p>
+      </div>
+      <div class="ba-card">
+        <div class="ba-label after"><span class="ba-dot"></span> After</div>
+        <p class="ba-text strong">"Redesigned and tested 3D models for the radiator system, reducing manufacturing defects from 5% to 1% and extending component lifespan."</p>
+      </div>
+    </div>
+
+    <div class="ba-grid reveal">
+      <div class="ba-card">
+        <div class="ba-label before"><span class="ba-dot"></span> Before</div>
+        <p class="ba-text weak">"Grew crystals in the lab and looked at them under a microscope."</p>
+      </div>
+      <div class="ba-card">
+        <div class="ba-label after"><span class="ba-dot"></span> After</div>
+        <p class="ba-text strong">"Synthesized MoS₂ optoelectronic nanostructures via CVD growth and characterized crystal morphology using optical microscopy across multiple growth runs to track process consistency."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section>
+  <div class="container">
+    <p class="section-eyebrow">Who built this</p>
+    <div class="about-grid reveal">
+      <div>
+        <div class="about-avatar">OC</div>
+      </div>
+      <div>
+        <div>
+          <span class="about-tag">EE Student</span>
+          <span class="about-tag">3x Intern</span>
+          <span class="about-tag">Researcher</span>
+        </div>
+        <div class="about-name">Ondre Chester</div>
+        <div class="about-role">UC Merced · Electrical Engineering · Class of 2027</div>
+        <p class="about-body">I'm not a career coach. I'm an EE student who figured out how to get internships at <strong>Lockheed Martin Space Systems</strong>, <strong>Toyota Motor Manufacturing Indiana</strong>, and <strong>Webcor</strong> on a $221M hospital project — all before junior year.</p>
+        <p class="about-body">I also conduct undergraduate research in an optoelectronic semiconductor lab and serve as an engineering senator at UC Merced. The Vault is built from what actually worked for me — not generic advice.</p>
+
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div>
+              <div class="tl-company">Lockheed Martin — Space Systems</div>
+              <div class="tl-role">Electronics Hardware Engineer Intern · Summer 2025</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div>
+              <div class="tl-company">Toyota Motor Manufacturing Indiana</div>
+              <div class="tl-role">Assembly Engineer Intern · Spring 2025</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div>
+              <div class="tl-company">Webcor — UCSF Parnassus Heights</div>
+              <div class="tl-role">Project Engineer Intern · Summer 2024</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div>
+              <div class="tl-company">UC Merced Semiconductor Research Lab</div>
+              <div class="tl-role">Undergraduate Researcher · Jan 2026 – Present</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="container">
+    <p class="section-eyebrow">Questions</p>
+    <h2 class="section-title reveal">Frequently asked</h2>
+
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Is this only for Electrical Engineering students?
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-a">No — the templates, bullet formulas, and ATS keyword bank apply to any engineering discipline. The keyword bank is specifically organized for EE and research roles, but the resume structure and writing system work for mechanical, civil, computer, and chemical engineering too.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          What format are the files in?
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-a">All files are .docx (Microsoft Word) format so you can edit them directly. They work in Word, Google Docs, and any other compatible editor. The resume template is fully editable — just replace the placeholder text with your own experience.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          What's the difference between The Blueprint and The Vault?
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-a">The Blueprint ($17) gives you the foundation: resume template, bullet formula guide, keyword bank, and checklist. The Vault ($27) adds the strategy layer: a real redacted resume example, cover letter template, LinkedIn optimization guide, cold email templates for research labs and recruiters, and access to the private Discord community.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          How is the redacted resume example useful?
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-a">It's based on the actual resume used to land internships at Lockheed Martin, Toyota, and Webcor — with personal contact info replaced by placeholders. You can see exactly how bullets are written, how sections are structured, and how skills are presented. Most students have never seen a resume that actually worked.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          I'm a freshman with no experience. Will this help?
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-a">Yes. The bullet formula guide specifically covers how to frame coursework, projects, and club involvement as strong resume content — even without formal internship experience. Everyone starts somewhere. The keyword bank and ATS template are especially useful when you're building your first real resume.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Is there a refund policy?
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-a">Gumroad offers a 30-day money-back guarantee on all purchases. If you're not satisfied, reach out and it'll be sorted out within 24 hours.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="container">
+    <p class="section-eyebrow">Ready?</p>
+    <h2 class="section-title reveal">Stop applying into the void.</h2>
+    <p class="section-sub reveal">Get the exact system used to land 3 Fortune 500 internships before junior year — starting today.</p>
+    <div class="final-btns reveal">
+      <a data-gumroad-action="buy" class="btn-primary">
+        Get The Vault <span class="price-badge">$27</span>
+      </a>
+      <a data-gumroad-action="buy" data-gumroad-option="The Blueprint" class="btn-secondary">
+        The Blueprint — $17
+      </a>
+    </div>
+    <p class="guarantee">30-day money-back guarantee · Instant download · 7 files</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-logo">The Engineering Resume <span style="color:var(--gold)">Vault</span></div>
+    <div class="footer-links">
+      <a href="https://linkedin.com/in/ondre-chester05" target="_blank" class="footer-link">LinkedIn</a>
+      <a href="https://tiktok.com/@leastlikelyengineers" target="_blank" class="footer-link">TikTok</a>
+      <a href="https://theengineeringvault.netlify.app" target="_blank" class="footer-link">Links</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // FAQ toggle
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+</script>
+
+</body>
+</html>
